@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  # 1. Model Serving
+  model-serving:
+    image: ${DOCKER_USERNAME}/diabetes_model_image:latest
+    ports: ["5001:8080"]
+
+  # 2. Exporter
+  exporter:
+    build: .
+    ports: ["9000:9000"]
+    depends_on: ["model-serving"]
+
+  # 3. Prometheus
+  prometheus:
+    image: prom/prometheus
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml"]
+    ports: ["9090:9090"]
+
+  # 4. Grafana
+  grafana:
+    image: grafana/grafana
+    ports: ["3001:3000"]

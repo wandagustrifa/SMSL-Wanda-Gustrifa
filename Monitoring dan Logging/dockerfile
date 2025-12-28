@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY prometheus.py .
+RUN pip install flask prometheus-client requests
+CMD ["python", "prometheus.py"]
